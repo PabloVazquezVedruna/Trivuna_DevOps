@@ -33,7 +33,7 @@ jobs:
         cache: maven
 
     - name: Test and Build with Maven
-      run: ./mvnw clean verify
+      run: mvn clean verify
 
     - name: Log in to the Container registry
       if: github.event_name != 'pull_request'
