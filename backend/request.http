@@ -1,0 +1,110 @@
+@token=
+@admin_token=
+
+### Autenticación - Registro
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password123",
+  "username": "testuser",
+  "name": "Juan",
+  "surname1": "Pérez",
+  "surname2": "García",
+  "courseId": 1
+}
+
+### Autenticación - Inicio de sesión
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+
+### Autenticación - Mi Perfil (Usar token de la respuesta de login)
+GET http://localhost:8080/api/auth/me
+Authorization: Bearer {{token}}
+
+### Usuario - Actualizar perfil
+PUT http://localhost:8080/api/users/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Juan Actualizado",
+  "surname1": "Pérez Actualizado",
+  "avatarUrl": "https://example.com/avatar.jpg"
+}
+
+### Usuario - Obtener por ID
+GET http://localhost:8080/api/users/1
+Authorization: Bearer {{token}}
+
+### Preguntas - Crear (Solo ADMIN)
+POST http://localhost:8080/api/questions
+Authorization: Bearer {{admin_token}}
+Content-Type: application/json
+
+{
+  "questions": [
+    {
+      "questionText": "¿Cuál es la capital de Francia?",
+      "incorrectAnswer1": "Londres",
+      "incorrectAnswer2": "Berlín",
+      "incorrectAnswer3": "Madrid",
+      "correctAnswer": "París",
+      "categoryId": 1
+    },
+    {
+      "questionText": "¿Cuánto es 2 + 2?",
+      "incorrectAnswer1": "3",
+      "incorrectAnswer2": "5",
+      "incorrectAnswer3": "6",
+      "correctAnswer": "4",
+      "categoryId": 1
+    }
+  ]
+}
+
+### Preguntas - Obtener todas (paginado)
+GET http://localhost:8080/api/questions?page=0&size=10
+Authorization: Bearer {{token}}
+
+### Preguntas - Obtener por categoría (paginado)
+GET http://localhost:8080/api/questions/category/1?page=0&size=10
+Authorization: Bearer {{token}}
+
+### Preguntas - Obtener no respondidas por categoría
+GET http://localhost:8080/api/questions/category/1/unanswered?page=0&size=10
+Authorization: Bearer {{token}}
+
+### Preguntas - Obtener por ID
+GET http://localhost:8080/api/questions/1
+Authorization: Bearer {{token}}
+
+### Respuestas - Enviar respuesta
+POST http://localhost:8080/api/answers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "questionId": 1,
+  "selectedAnswer": "París"
+}
+
+### Respuestas - Obtener todas (paginado)
+GET http://localhost:8080/api/answers?page=0&size=10
+Authorization: Bearer {{token}}
+
+### Cursos - Obtener todos
+GET http://localhost:8080/api/courses
+Authorization: Bearer {{token}}
+
+### Actuator - Salud
+GET http://localhost:8080/actuator/health
+
+### Actuator - Info
+GET http://localhost:8080/actuator/info
