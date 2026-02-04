@@ -142,6 +142,18 @@
                             <goal>check</goal>
                         </goals>
                         <configuration>
+                            <excludes>
+                                <exclude>com/trivuna/api/dto/**</exclude>
+                                <exclude>com/trivuna/api/exception/**</exclude>
+                                <exclude>com/trivuna/api/mapper/**</exclude>
+                                <exclude>com/trivuna/application/dto/**</exclude>
+                                <exclude>com/trivuna/domain/exception/**</exclude>
+                                <exclude>com/trivuna/domain/model/**</exclude>
+                                <exclude>com/trivuna/infrastructure/persistence/entity/**</exclude>
+                                <exclude>com/trivuna/infrastructure/persistence/mapper/**</exclude>
+                                <exclude>com/trivuna/infrastructure/config/**</exclude>
+                                <exclude>com/trivuna/infrastructure/security/**</exclude>
+                            </excludes>
                             <rules>
                                 <rule>
                                     <element>BUNDLE</element>

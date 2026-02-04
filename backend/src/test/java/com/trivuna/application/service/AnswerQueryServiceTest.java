@@ -1,5 +1,6 @@
 package com.trivuna.application.service;
 
+import com.trivuna.domain.exception.QuestionNotFoundException;
 import com.trivuna.domain.model.Answer;
 import com.trivuna.domain.port.out.AnswerRepositoryPort;
 import org.junit.jupiter.api.Test;
@@ -13,6 +14,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
@@ -41,5 +43,13 @@ class AnswerQueryServiceTest {
         // Assert
         assertNotNull(result);
         assertEquals(1, result.getTotalElements());
+    }
+
+    @Test
+    void getAnswersByUser_ShouldReturnResults() {
+        Pageable pageable = PageRequest.of(0, 10);
+        when(answerRepository.findByUserId(1L, pageable)).thenReturn(Page.empty());
+        Page<Answer> result = answerQueryService.getAnswersByUser(1L, pageable);
+        assertNotNull(result);
     }
 }

@@ -90,4 +90,29 @@ class UserCommandServiceTest {
         // Assert
         assertEquals("jwt-token", token);
     }
+
+    @Test
+    void register_ExistingEmail_ShouldThrowException() {
+        RegisterUserCommand command = new RegisterUserCommand();
+        command.setEmail("exists@test.com");
+        when(userRepository.existsByEmail("exists@test.com")).thenReturn(true);
+        assertThrows(RuntimeException.class, () -> userCommandService.register(command));
+    }
+
+    @Test
+    void updateProfile_ValidRequest_ShouldReturnUpdatedUser() {
+        UpdateUserCommand command = new UpdateUserCommand();
+        command.setName("New Name");
+        command.setSurname1("New Surname");
+
+        User user = User.builder().id(1L).email("test@test.com").build();
+        when(userRepository.findById(1L)).thenReturn(Optional.of(user));
+        when(userRepository.save(any(User.class))).thenAnswer(i -> i.getArgument(0));
+
+        User result = userCommandService.updateUser(1L, command);
+
+        assertNotNull(result);
+        assertEquals("New Name", result.getName());
+        assertEquals("New Surname", result.getSurname1());
+    }
 }
